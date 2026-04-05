@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Absen OSIS</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<h2>Absen OSIS</h2>
+
+<select id="kegiatan">
+  <option value="Kumpulan">Kumpulan</option>
+  <option value="Latihan">Latihan</option>
+  <option value="Rapat">Rapat</option>
+</select>
+
+<br><br>
+
+<div id="reader" style="width:300px;"></div>
+<p id="status"></p>
+
+<script>
+const database = {
+  "2508098": { nama: "Faisal", kelas: "8D" }
+};
+
+function onScanSuccess(decodedText) {
+  let data = database[decodedText];
+
+  if (!data) {
+    document.getElementById("status").innerText = "❌ Tidak terdaftar";
+    return;
+  }
+
+  document.getElementById("status").innerText =
+    "✅ Hadir: " + data.nama + " (" + data.kelas + ")";
+}
+
+let scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+scanner.render(onScanSuccess);
+</script>
+
+</body>
+  </html>
